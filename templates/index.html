@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drishti - AI Vision Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-eye"></i> Drishti - AI Vision Assistant</h1>
+        <p>Your web-based vision assistant that detects objects and reads text</p>
+        <div class="header-decoration">
+            <div class="pulse-circle"></div>
+            <div class="pulse-circle pulse-2"></div>
+            <div class="pulse-circle pulse-3"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="mode-selector">
+                <button id="uploadMode" class="mode-btn active">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Image
+                </button>
+                <button id="cameraMode" class="mode-btn">
+                    <i class="fas fa-video"></i> Live Camera
+                </button>
+            </div>
+
+            <div id="uploadSection" class="section active">
+                <div class="upload-area">
+                    <input type="file" id="imageUpload" accept="image/*">
+                    <label for="imageUpload" class="upload-label">
+                        <div class="upload-icon"><i class="fas fa-camera"></i></div>
+                        <p>Click to upload an image or drag and drop</p>
+                        <p class="upload-hint">Supports JPG, PNG, GIF formats</p>
+                    </label>
+                    <div id="previewContainer" class="preview-container">
+                        <img id="imagePreview" src="" alt="Image Preview">
+                    </div>
+                    <div class="filter-options" id="filterOptions" style="display: none;">
+                        <h3>Apply Filter (Optional):</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn" data-filter="none">Original</button>
+                            <button class="filter-btn" data-filter="grayscale">Grayscale</button>
+                            <button class="filter-btn" data-filter="sepia">Sepia</button>
+                            <button class="filter-btn" data-filter="invert">Invert</button>
+                            <button class="filter-btn" data-filter="blur">Blur</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="analyzeBtn" class="analyze-btn">
+                    <i class="fas fa-brain"></i> Analyze Image
+                </button>
+            </div>
+
+            <div id="cameraSection" class="section">
+                <div class="camera-container">
+                    <button id="startCameraBtn" class="camera-btn">
+                        <i class="fas fa-play-circle"></i> Start Camera
+                    </button>
+                    <button id="stopCameraBtn" class="camera-btn stop-btn" style="display: none;">
+                        <i class="fas fa-stop-circle"></i> Stop Camera
+                    </button>
+                    <div id="videoContainer" class="video-container">
+                        <img id="videoFeed" src="" alt="Live Camera Feed" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-container">
+                <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                <div id="results">
+                    <p>Results will appear here after analysis</p>
+                </div>
+                <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing your image...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Drishti (Sanskrit for 'sight' or 'vision') - AI-Powered Vision Assistant</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
